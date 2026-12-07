@@ -8,10 +8,66 @@ function showScreen(screenId) {
   document.getElementById(screenId).classList.add("active");
 }
 
+// ----- Settings -----
+const TIME_PER_QUESTION = 15;
+
 // ----- Quiz state -----
 let currentIndex = 0;
 let score = 0;
 let answered = false;
+let timeLeft = TIME_PER_QUESTION;
+let timerId = null;
+
+// ----- Timer -----
+function updateTimerDisplay() {
+  document.getElementById("timer").textContent = `Time: ${timeLeft}`;
+}
+
+function stopTimer() {
+  clearInterval(timerId);
+}
+
+function startTimer() {
+  stopTimer();
+  timeLeft = TIME_PER_QUESTION;
+  updateTimerDisplay();
+
+  timerId = setInterval(function () {
+    timeLeft = timeLeft - 1;
+    updateTimerDisplay();
+    if (timeLeft === 0) {
+      timeUp();
+    }
+  }, 1000);
+}
+
+function timeUp() {
+  stopTimer();
+  answered = true;
+  document.getElementById("timer").textContent = "Time's up!";
+
+  const correctIndex = questions[currentIndex].answer;
+  const optionButtons = document.querySelectorAll("#options .option-btn");
+  optionButtons[correctIndex].classList.add("correct");
+  document.getElementById("next-btn").classList.remove("hidden");
+}
+
+// ----- Best score (saved in the browser) -----
+function getBestScore() {
+  const saved = localStorage.getItem("quizmasterBest");
+  if (saved === null) {
+    return 0;
+  }
+  return Number(saved);
+}
+
+function saveBestScore(newScore) {
+  localStorage.setItem("quizmasterBest", newScore);
+}
+
+function showBestOnHome() {
+  document.getElementById("home-best").textContent = getBestScore();
+}
 
 // ----- Show one question -----
 function showQuestion(index) {
@@ -45,6 +101,8 @@ function showQuestion(index) {
     });
     optionsBox.appendChild(btn);
   });
+
+  startTimer();
 }
 
 // ----- Check the chosen answer -----
@@ -53,6 +111,7 @@ function checkAnswer(chosenIndex, clickedBtn) {
     return;
   }
   answered = true;
+  stopTimer();
 
   const correctIndex = questions[currentIndex].answer;
   const optionButtons = document.querySelectorAll("#options .option-btn");
@@ -71,8 +130,23 @@ function checkAnswer(chosenIndex, clickedBtn) {
 
 // ----- Result screen -----
 function showResult() {
+  stopTimer();
   document.getElementById("final-score").textContent =
     `${score} out of ${questions.length}`;
+
+  let best = getBestScore();
+  const message = document.getElementById("high-score-message");
+
+  if (score > best) {
+    saveBestScore(score);
+    best = score;
+    message.textContent = "New high score!";
+  } else {
+    message.textContent = "";
+  }
+
+  document.getElementById("best-score").textContent = best;
+  showBestOnHome();
   showScreen("result-screen");
 }
 
@@ -99,3 +173,6 @@ document.getElementById("next-btn").addEventListener("click", function () {
 document.getElementById("home-btn").addEventListener("click", function () {
   showScreen("home-screen");
 });
+
+// ----- Run when the page opens -----
+showBestOnHome();

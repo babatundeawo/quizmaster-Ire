@@ -145,3 +145,9 @@ footer {
 .hidden {
   display: none;
 }
+
+.timer {
+  font-weight: bold;
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+}

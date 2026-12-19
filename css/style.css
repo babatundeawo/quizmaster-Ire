@@ -8,13 +8,11 @@
   --wrong: #d64545;
   --radius: 12px;
 }
-
 * {
-  box-sizing: border-box;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
 }
-
 body {
   font-family: Arial, sans-serif;
   background-color: var(--bg);
@@ -25,22 +23,19 @@ body {
   flex-direction: column;
   align-items: center;
 }
-
 .app-header {
-  width: 100%;
   background-color: var(--primary);
   color: white;
   padding: 16px;
+  width: 100%;
 }
-
 main {
+  padding: 20px;
   width: 100%;
   max-width: 480px;
-  padding: 20px;
   flex: 1;
 }
-
-/* Screens become white cards */
+/* Hide every screen by default */
 .screen {
   display: none;
   background-color: var(--card-bg);
@@ -48,20 +43,44 @@ main {
   padding: 24px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
-
+/* Only the active screen is visible */
 .screen.active {
   display: block;
 }
-
 .screen h2 {
   margin-bottom: 12px;
 }
-
+.screen h3 {
+  margin: 12px 0 8px;
+  font-size: 1rem;
+}
 .screen p {
   margin-bottom: 16px;
 }
-
-/* Buttons */
+.choice-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.choice-btn {
+  background-color: white;
+  color: var(--text);
+  border: 2px solid var(--primary);
+  margin: 4px;
+  padding: 8px 14px;
+}
+.choice-btn:hover {
+  background-color: #eceaff;
+}
+.choice-btn.selected {
+  background-color: var(--primary);
+  color: white;
+}
+#setup-message {
+  color: var(--wrong);
+  min-height: 1.2em;
+}
 button {
   background-color: var(--primary);
   color: white;
@@ -75,21 +94,17 @@ button {
     background-color 0.2s,
     transform 0.1s;
 }
-
 button:hover {
   background-color: var(--primary-dark);
 }
-
 button:active {
   transform: scale(0.97);
 }
-
 /* Answer options stack vertically */
 #options {
   display: flex;
   flex-direction: column;
 }
-
 .option-btn {
   width: 100%;
   margin: 6px 0;
@@ -98,54 +113,44 @@ button:active {
   color: var(--text);
   border: 2px solid var(--primary);
 }
-
 .option-btn:hover {
   background-color: #eceaff;
 }
-
 .option-btn.correct {
   background-color: var(--correct);
   border-color: var(--correct);
   color: white;
 }
-
 .option-btn.wrong {
   background-color: var(--wrong);
   border-color: var(--wrong);
   color: white;
 }
-
 footer {
   padding: 16px;
   font-size: 0.8rem;
 }
-
 .question-meta {
   color: #777;
   font-size: 0.85rem;
   margin-bottom: 8px;
 }
-
 #question-text {
   font-size: 1.2rem;
   font-weight: bold;
 }
-
 /* Bigger screens */
 @media (min-width: 600px) {
   main {
     padding: 40px 20px;
   }
-
   .app-header h1 {
     font-size: 2.2rem;
   }
 }
-
 .hidden {
   display: none;
 }
-
 .timer {
   font-weight: bold;
   font-size: 1.3rem;
